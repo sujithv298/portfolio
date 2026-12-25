@@ -65,7 +65,7 @@ function frame(t) {
 
 /* ── words arrive as you reach them ─────────────────────── */
 $$('h1 .ln').forEach(l => { const s = l.textContent; l.textContent = ''; [...s].forEach(c => { const i = document.createElement('i'); i.textContent = c === ' ' ? '\u00a0' : c; i.style.setProperty('--n', $$('h1 i').length); l.append(i); }); });
-$$('h1 i')[13]?.classList.add('loose');
+$$('h1 i')[9]?.classList.add('loose');
 $$('.words').forEach(w => [...w.children].forEach((c, i) => c.style.setProperty('--i', i)));
 const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); const id = e.target.id; $$('nav a').forEach(a => a.classList.toggle('here', a.hash === '#' + id || (a.hash === '#policy' && e.target.classList.contains('case')))); } }), { rootMargin: '-38% 0px -38% 0px' });
 $$('section').forEach(s => seen.observe(s)); window.siteReady = true;
