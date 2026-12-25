@@ -1,769 +1,147 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Sai Sujith Vasireddy — payments infrastructure &amp; applied AI</title>
-<meta name="description" content="Backend engineer at Huntington Bank working on payments infrastructure, enterprise APIs, Google Cloud and applied AI. Columbus, Ohio." />
-<meta property="og:title" content="Sai Sujith Vasireddy — payments infrastructure & applied AI" />
-<meta property="og:description" content="Backend engineer. Payments infrastructure, Google Cloud, applied AI. Columbus, Ohio." />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-/* ══════════════════════════════════════════════════════════════
-   TOKENS — a cutting mat, things lying on it in riso ink
-   ══════════════════════════════════════════════════════════════ */
-:root{
-  --mat:#D5D8D2;
-  --paper:#F7F6F2;
-  --ink:#17191B;
-  --ink-60:rgba(23,25,27,.66);
-  --ink-40:rgba(23,25,27,.44);
-  --hair:rgba(23,25,27,.16);
-  --dot:rgba(23,25,27,.13);
-  --blue:#2B4DE0;
-  --tomato:#E0452B;
-  --mustard:#C98708;
-  --mint:#0E9A79;
-  --violet:#6B3FD4;
-  --shadow:20,22,24;
-
-  --sans:"Familjen Grotesk",ui-sans-serif,system-ui,sans-serif;
-  --mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  --lift:4px 4px 0 var(--ink);
-  --lift-hi:8px 8px 0 var(--ink);
-  --band:#2B4DE0;
-  --onband:#F7F6F2;
-  --onband-60:rgba(247,246,242,.66);
-  --maxw:1180px;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --mat:#191C1E;
-    --paper:#232729;
-    --ink:#ECEDEA;
-    --ink-60:rgba(236,237,234,.68);
-    --ink-40:rgba(236,237,234,.44);
-    --hair:rgba(236,237,234,.18);
-    --dot:rgba(236,237,234,.10);
-    --blue:#7D93FF;
-    --tomato:#FF7A5E;
-    --mustard:#F0B74A;
-    --mint:#3FCFAA;
-    --violet:#A98BFF;
-    --shadow:0,0,0;
-    --band:#2A45C4;
-  }
-}
-:root[data-theme="dark"]{
-  --mat:#191C1E; --paper:#232729; --ink:#ECEDEA;
-  --ink-60:rgba(236,237,234,.68); --ink-40:rgba(236,237,234,.44);
-  --hair:rgba(236,237,234,.18); --dot:rgba(236,237,234,.10);
-  --blue:#7D93FF; --tomato:#FF7A5E; --mustard:#F0B74A; --mint:#3FCFAA; --violet:#A98BFF;
-  --shadow:0,0,0; --band:#2A45C4;
-}
-
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{
-  font-family:var(--sans);color:var(--ink);background:var(--mat);
-  background-image:radial-gradient(circle at 1px 1px, var(--dot) 1px, transparent 0);
-  background-size:26px 26px;
-  -webkit-font-smoothing:antialiased;
-  line-height:1.55;overflow-x:hidden;
-}
-.wrap{width:min(var(--maxw),92vw);margin-inline:auto}
-a{color:inherit}
-::selection{background:var(--blue);color:var(--paper)}
-:focus-visible{outline:2.5px solid var(--blue);outline-offset:3px;border-radius:4px}
-
-/* ══════════════════════════════════════════════════════════════
-   HEADER
-   ══════════════════════════════════════════════════════════════ */
-header{position:sticky;top:0;z-index:80;background:color-mix(in srgb, var(--mat) 86%, transparent);
-  backdrop-filter:blur(10px);border-bottom:1px solid var(--hair)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
-.brand{font-weight:700;letter-spacing:-.02em;font-size:17px;text-decoration:none}
-.brand span{color:var(--blue)}
-nav.top{display:flex;gap:4px;align-items:center}
-nav.top a{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
-  text-decoration:none;color:var(--ink-60);padding:.55em .7em;border-radius:8px;transition:background .16s,color .16s}
-nav.top a:hover{background:var(--ink);color:var(--mat)}
-#theme{font-family:var(--mono);font-size:11.5px;border:1.5px solid var(--ink);border-radius:9px;
-  background:var(--paper);color:var(--ink);padding:.5em .7em;cursor:pointer;letter-spacing:.06em}
-#theme:hover{background:var(--ink);color:var(--paper)}
-@media (max-width:860px){ nav.top a:not(.key){display:none} }
-
-/* ── stickers: little rotated pills, like something slapped on ── */
-.sticker{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;
-  text-transform:uppercase;background:var(--mustard);color:#17191B;border:1.5px solid #17191B;
-  border-radius:999px;padding:.5em .9em;transform:rotate(-3deg);box-shadow:2px 2px 0 #17191B;
-  white-space:nowrap}
-.sticker.mint{background:var(--mint)}
-.sticker.tomato{background:var(--tomato)}
-.sticker.violet{background:var(--violet)}
-.sticker.blue{background:var(--blue)}
-.sticker.violet,.sticker.blue,.sticker.tomato{color:var(--paper)}
-
-/* ── ticker ── */
-.ticker{background:var(--mint);border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);
-  overflow:hidden;color:#17191B;font-family:var(--mono);font-size:12px;letter-spacing:.18em;
-  text-transform:uppercase;padding:11px 0;white-space:nowrap}
-.ticker .track{display:inline-block;animation:tick 34s linear infinite}
-.ticker:hover .track{animation-play-state:paused}
-.ticker span{display:inline-block;padding:0 1.6em}
-.ticker span::after{content:"◆";margin-left:3.2em;font-size:8px;vertical-align:middle;opacity:.5}
-@keyframes tick{to{transform:translateX(-50%)}}
-
-/* ══════════════════════════════════════════════════════════════
-   HERO — words on the left, a bench you can rummage on the right
-   ══════════════════════════════════════════════════════════════ */
-.hero{padding:clamp(34px,6vh,72px) 0 clamp(30px,5vh,56px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);
-  gap:clamp(24px,4vw,56px);align-items:center}
-.tagline{font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--ink-40);display:flex;align-items:center;gap:.7em;margin-bottom:22px;flex-wrap:wrap}
-.tagline i{display:block;width:26px;height:1.5px;background:var(--blue)}
-h1{font-size:clamp(42px,6.4vw,84px);font-weight:700;letter-spacing:-.04em;line-height:.98;text-wrap:balance}
-h1 em{font-style:normal;color:var(--blue)}
-.sub{font-size:clamp(16px,1.35vw,18.5px);color:var(--ink-60);margin-top:20px;max-width:46ch}
-.cta{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
-.btn{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;
-  text-decoration:none;border:1.5px solid var(--ink);border-radius:10px;padding:.78em 1.1em;
-  background:var(--paper);box-shadow:var(--lift);transition:transform .12s,box-shadow .12s,background .16s,color .16s}
-.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
-.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-.btn.fill{background:var(--blue);border-color:var(--blue);color:var(--paper)}
-.btn.fill:hover{filter:brightness(1.12)}
-
-/* the bench */
-#bench{position:relative;height:clamp(330px,46vh,430px);
-  border:1.5px dashed var(--hair);border-radius:16px}
-#benchHint{position:absolute;left:12px;bottom:10px;font-family:var(--mono);font-size:10.5px;
-  letter-spacing:.14em;text-transform:uppercase;color:var(--ink-40);transition:opacity .4s;pointer-events:none}
-#benchHint.gone{opacity:0}
-.thing{position:absolute;top:0;left:0;width:var(--w);height:var(--h);
-  border-radius:13px;background:var(--paper);border:1.5px solid var(--ink);
-  box-shadow:var(--lift);cursor:grab;will-change:transform;overflow:hidden;
-  padding:11px 11px 11px 17px;display:flex;flex-direction:column;
-  transition:box-shadow .18s ease}
-.thing:active{cursor:grabbing}
-.thing.held{box-shadow:var(--lift-hi)}
-.thing::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;
-  background:var(--c);border-right:1.5px solid var(--ink)}
-.thing .cap{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-40)}
-.thing .art{flex:1;display:grid;place-items:center;color:var(--c);margin:4px 0}
-.thing .art svg{width:100%;height:100%;max-height:68px}
-.thing .nm{font-weight:700;font-size:15px;letter-spacing:-.015em;line-height:1.1}
-.thing .kind{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-40);margin-top:2px}
-
-@media (max-width:900px){
-  .hero .wrap{grid-template-columns:1fr}
-  #bench{height:300px}
-}
-
-/* ══════════════════════════════════════════════════════════════
-   SECTIONS
-   ══════════════════════════════════════════════════════════════ */
-section{padding:clamp(48px,7vh,84px) 0;border-top:1px solid var(--hair)}
-.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
-  color:var(--ink-40);margin-bottom:14px;display:flex;align-items:center;gap:.7em}
-.eyebrow b{color:var(--blue);font-weight:500}
-h2{font-size:clamp(30px,4.3vw,54px);font-weight:700;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
-.intro{color:var(--ink-60);margin-top:14px;max-width:62ch;font-size:16.5px}
-
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.2,.8,.3,1),transform .6s cubic-bezier(.2,.8,.3,1)}
-.reveal.in{opacity:1;transform:none}
-
-/* — three pillars — */
-.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
-@media (max-width:1020px){ .pillars{grid-template-columns:repeat(2,1fr)} }
-.pillar{background:var(--paper);border:1.5px solid var(--ink);border-radius:14px;
-  padding:24px;box-shadow:var(--lift);transition:transform .18s cubic-bezier(.2,.8,.3,1),box-shadow .18s}
-.pillar:hover{transform:translate(-4px,-4px) rotate(-.7deg);box-shadow:var(--lift-hi)}
-.pillar:nth-child(2n):hover{transform:translate(-4px,-4px) rotate(.6deg)}
-.pillar h3{font-size:19px;font-weight:700;letter-spacing:-.02em;margin-bottom:8px}
-.pillar p{color:var(--ink-60);font-size:15px}
-.pillar .dot{width:11px;height:11px;border-radius:50%;background:var(--c);
-  border:1.5px solid var(--ink);margin-bottom:14px}
-@media (max-width:820px){ .pillars{grid-template-columns:1fr} }
-
-/* — work — */
-.work{display:grid;gap:18px;margin-top:34px}
-.card{background:var(--paper);border:1.5px solid var(--ink);border-radius:16px;
-  box-shadow:var(--lift);overflow:hidden;position:relative;
-  display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
-  transition:transform .2s cubic-bezier(.2,.8,.3,1),box-shadow .2s}
-.card:hover{transform:translate(-5px,-5px);box-shadow:10px 10px 0 var(--ink)}
-.card .pad{padding:clamp(20px,2.6vw,32px);position:relative}
-.card .idx{position:absolute;right:18px;top:6px;font-weight:700;font-size:clamp(56px,7vw,96px);
-  letter-spacing:-.06em;line-height:1;color:var(--c);opacity:.16;pointer-events:none}
-.card .stick{transform:rotate(-2.5deg);margin-left:2px}
-.card .side{border-left:1.5px solid var(--ink);background:var(--mat);
-  padding:clamp(20px,2.6vw,32px);display:flex;flex-direction:column;gap:14px;justify-content:center}
-.card h3{font-size:clamp(21px,2.3vw,28px);font-weight:700;letter-spacing:-.025em;line-height:1.08}
-.card .role{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--c);margin-bottom:10px}
-.card p{color:var(--ink-60);font-size:15.5px;margin-top:10px;max-width:56ch}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
-.tags span{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;
-  border:1.5px solid var(--hair);border-radius:7px;padding:.36em .6em;color:var(--ink-60)}
-.facts{display:flex;flex-direction:column;gap:11px}
-.fact{display:flex;justify-content:space-between;gap:12px;align-items:baseline;
-  border-bottom:1px dashed var(--hair);padding-bottom:9px}
-.fact b{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;
-  color:var(--ink-40);font-weight:400}
-.fact span{font-weight:600;font-size:15px;text-align:right}
-@media (max-width:820px){
-  .card{grid-template-columns:1fr}
-  .card .side{border-left:0;border-top:1.5px solid var(--ink)}
-}
-
-/* — payments detail — */
-.rail{margin-top:30px;background:var(--paper);border:1.5px solid var(--ink);
-  border-radius:16px;padding:clamp(20px,2.6vw,30px);box-shadow:var(--lift);overflow-x:auto}
-.rail svg{width:100%;min-width:560px;height:auto;display:block}
-.railcap{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--ink-40);margin-top:14px}
-.i-l{font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;fill:var(--ink-40);text-transform:uppercase}
-.i-l.on{fill:var(--blue)}
-
-#rails{background:var(--band);color:var(--onband);border-color:var(--ink)}
-#rails h2{color:var(--onband)}
-#rails .intro{color:var(--onband-60)}
-#rails .eyebrow{color:var(--onband-60)} #rails .eyebrow b{color:var(--onband)}
-#rails .rail{color:var(--ink)}
-.gloss{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
-.g{background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);border-radius:14px;
-  padding:20px;box-shadow:var(--lift);display:flex;flex-direction:column;gap:9px;
-  transition:transform .18s cubic-bezier(.2,.8,.3,1),box-shadow .18s}
-.g:hover{transform:translate(-4px,-4px);box-shadow:var(--lift-hi)}
-.g-k{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:500}
-.g-what{font-size:14.5px;color:var(--ink-60);line-height:1.45}
-.g-me{font-size:14.5px;font-weight:600;line-height:1.4;border-top:1px dashed var(--hair);padding-top:9px;margin-top:auto}
-.g-me::before{content:"Me: ";font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-40);font-weight:400}
-.hire{margin-top:22px;border:1.5px solid var(--onband);border-radius:14px;padding:20px 22px;
-  background:color-mix(in srgb, var(--onband) 8%, transparent)}
-.hire-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--onband-60);margin-bottom:8px}
-.hire p{font-size:15.5px;line-height:1.55;max-width:80ch;color:var(--onband)}
-.railcap{font-size:12px;color:var(--ink-60);letter-spacing:.06em;text-transform:none}
-@media (max-width:900px){ .gloss{grid-template-columns:repeat(2,1fr)} }
-@media (max-width:520px){ .gloss{grid-template-columns:1fr} }
-
-/* — timeline — */
-.tl{margin-top:32px;display:grid;gap:0}
-.row{display:grid;grid-template-columns:150px 1fr auto;gap:20px;align-items:baseline;
-  padding:17px 0;border-bottom:1px solid var(--hair)}
-.row:first-child{border-top:1px solid var(--hair)}
-.row{transition:padding-left .18s}
-.row:hover{padding-left:10px}
-.row .when{font-family:var(--mono);font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-40)}
-.row .what b{font-weight:700;font-size:17px;letter-spacing:-.015em}
-.row .what p{color:var(--ink-60);font-size:14.5px;margin-top:3px}
-.row .where{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--ink-40);white-space:nowrap}
-@media (max-width:760px){
-  .row{grid-template-columns:1fr;gap:4px}
-  .row .where{order:-1}
-}
-
-.stack{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
-.sk{background:var(--paper);border:1.5px solid var(--ink);border-radius:14px;padding:20px;
-  box-shadow:var(--lift);transition:transform .18s cubic-bezier(.2,.8,.3,1),box-shadow .18s;
-  border-top:6px solid var(--c)}
-.sk:hover{transform:translate(-4px,-4px);box-shadow:var(--lift-hi)}
-.sk h3{font-size:18px;font-weight:700;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.sk h3 small{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--c);font-weight:500}
-.sk .grp{margin-top:12px}
-.sk .grp + .grp{margin-top:12px;border-top:1px dashed var(--hair);padding-top:12px}
-.sk .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-40);margin-bottom:7px}
-.sk .tags{margin-top:0}
-.sk .tags span{border-color:var(--ink);background:var(--paper);color:var(--ink);font-size:11px}
-@media (max-width:900px){ .stack{grid-template-columns:repeat(2,1fr)} }
-@media (max-width:560px){ .stack{grid-template-columns:1fr} }
-
-/* — contact — */
-#contact{background:var(--ink);color:var(--mat)}
-#contact h2{color:var(--mat)}
-#contact .intro{color:color-mix(in srgb, var(--mat) 72%, transparent)}
-#contact .eyebrow{color:color-mix(in srgb, var(--mat) 55%, transparent)} #contact .eyebrow b{color:var(--mustard)}
-#contact .btn{box-shadow:4px 4px 0 var(--blue);color:var(--ink)}
-#contact .btn:hover{box-shadow:6px 6px 0 var(--blue)}
-#contact .btn.fill{color:var(--paper);box-shadow:4px 4px 0 var(--mustard)}
-#contact .btn.fill:hover{box-shadow:6px 6px 0 var(--mustard)}
-#contact .wrap{text-align:center}
-#contact h2{max-width:20ch;margin-inline:auto}
-#contact .intro{margin-inline:auto}
-#contact .cta{justify-content:center}
-footer{border-top:1px solid var(--hair);padding:26px 0 36px}
-footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
-  font-family:var(--mono);font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-40)}
-
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .reveal{opacity:1;transform:none;transition:none}
-}
-</style>
+<meta charset="utf-8">
+<title>Sai Sujith Vasireddy</title>
+<meta name="description" content="Sai Sujith Vasireddy, software engineer. Payment systems and applied AI for regulated industries.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1017">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Hanken+Grotesk:wght@400;500;650&display=swap">
+<link rel="stylesheet" href="night.css">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { document.documentElement.classList.add("moves"); setTimeout(() => window.siteReady || document.documentElement.classList.remove("moves"), 4000); }</script>
 </head>
 <body>
+<div id="night" aria-hidden="true"><canvas id="city"></canvas></div>
+<div id="scrim" aria-hidden="true"></div>
 
 <header>
-  <div class="wrap">
-    <a class="brand" href="#top">Sai Sujith Vasireddy<span>.</span></a>
-    <nav class="top">
-      <a href="#what">What I do</a>
-      <a href="#work">Work</a>
-      <a href="#rails">Payments</a>
-      <a href="#path">Experience</a>
-      <a href="#stack">Stack</a>
-      <a class="key" href="#contact">Contact</a>
-      <button id="theme" aria-label="Switch colour scheme">Dark</button>
-    </nav>
-  </div>
+  <a class="me" href="#roof">Sai Sujith Vasireddy</a>
+  <nav aria-label="Sections"><a href="#policy">Work</a><a href="#payment">Payment demo</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+  <button id="sound" type="button" aria-pressed="false" hidden>Rain sound</button>
+  <button id="short" type="button">Short version</button>
 </header>
 
-<main id="top">
-
-<!-- ── HERO ─────────────────────────────────────────────── -->
-<div class="hero">
-  <div class="wrap">
-    <div>
-      <div class="tagline"><i></i>Columbus, Ohio <span class="sticker" style="margin-left:.6em">Open to new roles</span> <span class="sticker violet" style="transform:rotate(2deg)">GCP certified</span></div>
-      <h1>Backend engineer. <em>Payments infrastructure</em>, Google Cloud, and applied AI.</h1>
-      <p class="sub">I work on payments systems at Huntington Bank: Java and Spring services, JMS messaging, ISO 20022, and the enterprise APIs other teams integrate with. Google Cloud certified, with production experience on Vertex AI. I also build and release iOS apps independently.</p>
-      <div class="cta">
-        <a class="btn fill" href="#work">View work</a>
-        <a class="btn" href="#contact">Get in touch</a>
-      </div>
-    </div>
-
-    <div id="bench" aria-label="Interactive bench — drag the objects, or click one to jump to that section">
-      <div id="benchHint">Drag to move · click to jump to a section</div>
-    </div>
+<main>
+<section id="roof" data-stop="roof">
+  <div class="words">
+    <h1 aria-label="Sai Sujith Vasireddy"><span class="ln" aria-hidden="true">Sai Sujith</span> <span class="ln" aria-hidden="true">Vasireddy</span></h1>
+    <p class="lead">I'm a software engineer at Huntington Bank. I work on wire payments, and on AI tools for people who need to know where an answer came from.</p>
+    <p class="row"><a class="go" href="#policy">See the work</a><a class="plain" href="#payment">or send a payment through the city</a></p>
   </div>
-</div>
+</section>
 
-<div class="ticker" aria-hidden="true"><div class="track" id="tickerTrack"></div></div>
+<section id="trade" data-stop="trade" class="low">
+  <div class="words">
+    <h2>Most days it's CHIPS, Fedwire and ISO 20022.</h2>
+    <p class="big">Java and Spring Boot, Kafka, IBM MQ and Google Cloud. I led the routing API that decides which payment system a commercial transaction goes to. I also build AI tools and apps, and six of them are on the towers below.</p>
+  </div>
+</section>
 
-<!-- ── WHAT I DO ────────────────────────────────────────── -->
-<section id="what">
-  <div class="wrap">
-    <div class="reveal">
-      <div class="eyebrow"><b>01</b> What I do</div>
-      <h2>Four areas of work.</h2>
-      <p class="intro">Backend systems in a regulated environment, the APIs around them, cloud infrastructure on GCP, and applied AI that has shipped to real users.</p>
-    </div>
-    <div class="pillars">
-      <div class="pillar reveal" style="--c:var(--blue)">
-        <div class="dot"></div>
-        <h3>Payments infrastructure</h3>
-        <p>CHIPS module, ISO 20022 message processing, JMS-based systems and enterprise API design at Huntington Bank. Two-plus years in production on systems that move money between banks.</p>
+<section id="policy" data-stop="case0" class="case left"><div class="words">
+  <h2>Policy <span class="keep">Co-Pilot</span></h2>
+  <p class="big">If you answer a compliance question at a bank, someone will ask you where it says that. So this assistant answers from the bank's own policy documents and gives you the source with every answer.</p>
+  <p>I built it as a LangGraph agent on Vertex AI, in Python, and demoed it to the bank's leadership.</p>
+</div></section>
+
+<section id="regrag" data-stop="case1" class="case right"><div class="words">
+  <h2>RegRAG</h2>
+  <p class="big">An open-source question answerer for Regulation E, the US rule on electronic transfers. It looks up every citation in the regulation before it lets an answer out. If the citation isn't there, neither is the answer.</p>
+  <figure id="log" aria-label="A record from the project's test log"><figcaption>From its test log, with a bad citation planted on purpose</figcaption>
+    <p class="says">"Cryptocurrency exchanges have specific obligations to report quarterly under the Electronic Fund Transfer Act <s>[CFR:9999.99(z)]</s>."</p>
+    <p class="ruling"><b>Refused.</b> <code>unverified_citation</code></p></figure>
+  <p>25 hand-written questions score it, about 190 tests guard it, and it runs on Claude, OpenAI or a local Llama model. <a href="https://github.com/sujithv298/RegRag">The code is on GitHub.</a></p>
+</div></section>
+
+<section id="leanest" data-stop="case2" class="case left"><div class="words">
+  <h2>Leanest</h2>
+  <p class="big">Tell it what you've eaten today and it works out what you can still order at the places around you.</p>
+  <p>There's a coach you can talk to, but it isn't allowed to come up with a calorie count. It has to look the food up, and nothing goes in your log until you tap. React Native, TypeScript, Node.js and Supabase.</p>
+</div></section>
+
+<section id="pylon" data-stop="case3" class="case right"><div class="words">
+  <h2>Pylon</h2>
+  <p class="big">A design for fraud teams. When an alert comes in, an agent sorts it, pulls the related transactions together and drafts the write-up. The analyst takes it from there.</p>
+  <p>My part was how the agent works, the system behind it and the screens.</p>
+</div></section>
+
+<section id="jabtrack" data-stop="case4" class="case left"><div class="words">
+  <h2>JabTrack</h2>
+  <p class="big">An Apple Watch app that tracks your punches.</p>
+  <p>I collected the motion data, trained a model on it in PyTorch, and converted that to Core ML so it runs on the watch, with no phone or connection.</p>
+</div></section>
+
+<section id="cairn" data-stop="case5" class="case right"><div class="words">
+  <h2>Cairn</h2>
+  <p class="big">An iPhone journal where each entry is pinned to the place you wrote it. Nothing leaves the phone.</p>
+  <p>The first version took a little over 40 hours, on my own, in Swift. It went out on TestFlight, and later versions added a faster way to jot something down.</p>
+</div></section>
+
+<section id="payment" data-stop="wire" class="wire">
+  <div class="words">
+    <h2>Send a payment</h2>
+    <p>The bright light is yours. It has five gates to get through. Edit any field, or try one of the broken ones, and see which gate stops it.</p>
+    <form id="pay" autocomplete="off">
+      <div class="picks" role="group" aria-label="Start from">
+        <button type="button" data-pick="clean">Clean payment</button><button type="button" data-pick="bic">Wrong bank code</button><button type="button" data-pick="town">Missing town</button><button type="button" data-pick="twice">Sent twice</button>
       </div>
-      <div class="pillar reveal" style="--c:var(--tomato)">
-        <div class="dot"></div>
-        <h3>Backend &amp; APIs</h3>
-        <p>Java and Spring services, JMS producers and consumers, and REST API design. I build the interfaces that other teams, channels and partners integrate with, and support them in production.</p>
+      <div class="fields">
+        <label for="to">Pay to<select id="to"></select></label>
+        <label for="amount">Amount, USD<input id="amount" inputmode="decimal"></label>
+        <label for="bic">Bank code (BIC)<input id="bic" spellcheck="false"></label>
+        <label for="town">Their town<input id="town"></label>
+        <label for="ref">Reference<input id="ref" spellcheck="false"></label>
+        <button class="go" id="send">Send payment</button>
       </div>
-      <div class="pillar reveal" style="--c:var(--violet)">
-        <div class="dot"></div>
-        <h3>Google Cloud &amp; applied AI</h3>
-        <p>Google Cloud Associate Cloud Engineer, certified April 2025. LangGraph agents and retrieval systems on Vertex AI, built over regulated documents with citations and evaluation.</p>
-      </div>
-      <div class="pillar reveal" style="--c:var(--mint)">
-        <div class="dot"></div>
-        <h3>Shipped products</h3>
-        <p>Two iOS apps designed, built and released independently. Swift, SwiftUI, Core Motion and Core ML, with an on-device ML pipeline for one of them.</p>
-      </div>
+    </form>
+    <ol id="gates"><li><b>Receive</b><span></span></li><li><b>Validate</b><span></span></li><li><b>Enrich</b><span></span></li><li><b>CHIPS</b><span></span></li><li><b>Settle</b><span></span></li></ol>
+    <div id="desk" aria-live="polite"></div>
+    <p class="fine">The banks are made up and the checks are a few rules running in this page. I pitched the real idea, with a language model doing the sorting, at Huntington's Solutions for Scale ideathon. None of this is the bank's software.</p>
+  </div>
+</section>
+
+<section id="experience" data-stop="record" class="wide">
+  <div class="words">
+    <h2>Experience</h2>
+    <div class="jobs">
+      <article><h3>Huntington National Bank</h3><p class="when">Programmer Analyst Senior, Payments Infrastructure. Columbus, OH. March 2024 to present.</p>
+        <ul><li>Led the Intelligent Routing API for commercial payments: its design, the integrations and the routing logic.</li><li>Work out payment changes with operations, QA and the other payment teams, and see them through to production.</li><li>Moved payment services to Google Cloud Run, with Bigtable behind them.</li><li>Cut repeat production errors by about 20%, by tracing failures in Splunk and handling exceptions the same way everywhere.</li></ul></article>
+      <article><h3>Fannie Mae</h3><p class="when">Full Stack Java Developer. September 2023 to March 2024.</p>
+        <ul><li>Built a microservice app with Spring Boot, React and Redux.</li><li>Redrew the service boundaries and messaging, and server downtime fell by about 50%.</li></ul>
+        <h3>Education</h3><p>M.S. Computer Science, California State University, East Bay, 2023<br>B.Tech. Computer Science, GITAM University, 2021</p>
+        <h3>Certification</h3><p>Google Cloud Associate Cloud Engineer, 2025</p></article>
+      <article><h3>Tools</h3><p><b>Languages:</b> Python, Java, TypeScript, SQL, Swift</p><p><b>AI:</b> LangGraph, Vertex AI, Claude and OpenAI APIs, retrieval, evaluation, PyTorch, Core ML</p><p><b>Backend:</b> Spring Boot, Kafka, IBM MQ and JMS, Node.js, PostgreSQL, Oracle, MongoDB</p><p><b>Cloud:</b> Google Cloud, AWS, Docker, Kubernetes, Jenkins, Splunk</p></article>
     </div>
   </div>
 </section>
 
-<!-- ── WORK ─────────────────────────────────────────────── -->
-<section id="work">
-  <div class="wrap">
-    <div class="reveal">
-      <div class="eyebrow"><b>02</b> Selected work</div>
-      <h2>Selected projects.</h2>
-    </div>
-    <div class="work" id="workList"></div>
+<section id="contact" data-stop="contact" class="end">
+  <div class="words">
+    <h2>You know what to do.</h2>
+    <p class="row"><button class="go" id="light" type="button" aria-pressed="false">Light the signal</button></p>
+    <p class="ways"><a href="mailto:saisujith298@gmail.com">saisujith298@gmail.com</a><a href="https://linkedin.com/in/sujithvas29">LinkedIn</a><a href="https://github.com/sujithv298">GitHub</a><button id="copy" type="button">Copy email</button></p>
+    <p class="fine">Email works too. I'm in Columbus, Ohio, and open to forward deployed, applied AI and backend roles.</p>
   </div>
 </section>
-
-<!-- ── PAYMENTS ─────────────────────────────────────────── -->
-<section id="rails">
-  <div class="wrap">
-    <div class="reveal">
-      <div class="eyebrow"><b>03</b> Payments infrastructure</div>
-      <h2>How a wire moves through the bank, and where I work on it.</h2>
-      <p class="intro">Huntington processes large-dollar payments between banks. I'm on the engineering team that builds and supports the systems in that path: a message is received, validated, enriched, sent to the clearing network, and settled. The terms below are the ones you'll see on my résumé, with a plain description of each and what I do with it.</p>
-    </div>
-    <div class="gloss reveal">
-      <div class="g">
-        <div class="g-k">ISO 20022</div>
-        <div class="g-what">The global standard for payment messages. US wires are migrating to it now.</div>
-        <div class="g-me">Build and maintain the code that parses, validates and produces these messages.</div>
-      </div>
-      <div class="g">
-        <div class="g-k">CHIPS</div>
-        <div class="g-what">The private network that clears most large-dollar US dollar wires between banks.</div>
-        <div class="g-me">Work on the module that formats outbound payments for CHIPS and processes responses.</div>
-      </div>
-      <div class="g">
-        <div class="g-k">JMS</div>
-        <div class="g-what">The messaging middleware that moves each payment between internal systems.</div>
-        <div class="g-me">Write producers and consumers, and support the queues in production.</div>
-      </div>
-      <div class="g">
-        <div class="g-k">Enterprise APIs</div>
-        <div class="g-what">How other teams, channels and partners reach the payment engine.</div>
-        <div class="g-me">Design and build the APIs that other systems integrate with.</div>
-      </div>
-    </div>
-    <div class="rail reveal">
-      <svg viewBox="0 0 640 132" role="img" aria-label="A payment message moving through ingest, validation, enrichment, CHIPS clearing and settlement">
-        <line x1="40" y1="66" x2="600" y2="66" stroke="var(--hair)" stroke-width="1.5"/>
-        <g id="railNodes"></g>
-        <circle class="railPulse" cx="40" cy="66" r="6" fill="var(--blue)"/>
-        <circle class="railPulse" cx="40" cy="66" r="5" fill="var(--violet)"/>
-        <circle class="railPulse" cx="40" cy="66" r="5" fill="var(--mint)"/>
-        <text class="i-l" x="40" y="122">pacs.008.001.08</text>
-        <text class="i-l" x="600" y="122" text-anchor="end">iso 20022</text>
-      </svg>
-      <div class="railcap" id="railCap">Ingest — message lands on the queue</div>
-    </div>
-    <div class="hire reveal">
-      <div class="hire-k">What this experience translates to</div>
-      <p>Two-plus years building and supporting production systems in a regulated financial environment: integrating new functionality into existing platforms, working through a message-standard migration, and diagnosing failures across multiple services. The same skills apply to backend, platform, integration and forward deployed engineering roles.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ── PATH ─────────────────────────────────────────────── -->
-<section id="path">
-  <div class="wrap">
-    <div class="reveal">
-      <div class="eyebrow"><b>04</b> Experience</div>
-      <h2>Experience.</h2>
-      <p class="intro">Financial systems engineering at Huntington Bank and Fannie Mae, a master's degree in computer science, and Google Cloud certification.</p>
-    </div>
-    <div class="tl reveal" id="timeline"></div>
-  </div>
-</section>
-
-<!-- ── STACK ────────────────────────────────────────────── -->
-<section id="stack">
-  <div class="wrap">
-    <div class="reveal">
-      <div class="eyebrow"><b>05</b> Stack</div>
-      <h2>Skills.</h2>
-      <p class="intro">"In production" means used in a shipped system. "Certified" means covered by the Google Cloud Associate Cloud Engineer exam.</p>
-    </div>
-    <div class="stack" id="stackGrid"></div>
-  </div>
-</section>
-
-<!-- ── CONTACT ──────────────────────────────────────────── -->
-<section id="contact">
-  <div class="wrap reveal">
-    <div class="eyebrow" style="justify-content:center"><b>06</b> Contact</div>
-    <h2>Get in touch.</h2>
-    <p class="intro">Open to backend, cloud, applied AI and forward deployed engineering roles, particularly in payments, banking or other regulated domains.</p>
-    <div class="cta">
-      <a class="btn fill" href="mailto:saisujith298@gmail.com">Email me</a>
-      <a class="btn" href="https://github.com/sujithv298">GitHub</a>
-      <a class="btn" href="https://linkedin.com/in/sujithvas29">LinkedIn</a>
-    </div>
-  </div>
-</section>
-
 </main>
 
-<footer><div class="wrap">
-  <span>Sai Sujith Vasireddy — Columbus, Ohio</span>
-  <span>© 2026</span>
-</div></footer>
+<dialog id="brief" aria-labelledby="briefT">
+  <form method="dialog"><button aria-label="Close">Close</button></form>
+  <h2 id="briefT">The short version</h2>
+  <p>I'm a software engineer with 3+ years in financial services, now at Huntington National Bank in Columbus, Ohio.</p>
+  <ul>
+    <li>I built Policy Co-Pilot, a compliance assistant that cites its sources, and demoed it to the bank's leadership.</li>
+    <li>I led a routing API for commercial payments, and built CHIPS and Federal Wire services on ISO 20022.</li>
+    <li>I work with operations, QA and other payment teams from the first requirement through to production.</li>
+    <li>I wrote <a href="https://github.com/sujithv298/RegRag">RegRAG</a>, an open-source tool that won't answer if it can't verify its citation.</li>
+    <li>Mostly Python, Java and TypeScript, with LangGraph, Vertex AI, Spring Boot, Kafka and Google Cloud.</li>
+  </ul>
+  <p class="ways"><a href="mailto:saisujith298@gmail.com">saisujith298@gmail.com</a><a href="https://linkedin.com/in/sujithvas29">LinkedIn</a><a href="https://github.com/sujithv298">GitHub</a></p>
+</dialog>
 
-<script>
-/* ═══════════════════════════════════════════════════════════════
-   DATA
-   ═══════════════════════════════════════════════════════════════ */
-const ART = {
-  terminal:`<svg viewBox="0 0 100 76"><rect x="16" y="6" width="68" height="64" rx="7" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="24" y="14" width="52" height="20" rx="3" fill="currentColor" opacity=".18"/><g fill="currentColor">${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${26+c*17}" y="${42+r*8}" width="11" height="5" rx="2"/>`).join("")).join("")}</g></svg>`,
-  book:`<svg viewBox="0 0 100 76"><rect x="13" y="8" width="74" height="60" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><line x1="31" y1="8" x2="31" y2="68" stroke="currentColor" stroke-width="2"/>${[0,1,2,3].map(i=>`<line x1="39" y1="${22+i*11}" x2="${i===2?64:77}" y2="${22+i*11}" stroke="currentColor" stroke-width="2" opacity=".42"/>`).join("")}<circle cx="70" cy="44" r="3.4" fill="currentColor"/></svg>`,
-  phone:`<svg viewBox="0 0 100 76"><rect x="32" y="4" width="36" height="68" rx="7" fill="none" stroke="currentColor" stroke-width="2.5"/><line x1="44" y1="11" x2="56" y2="11" stroke="currentColor" stroke-width="2"/><path d="M39,58 C44,46 50,52 54,40 S60,26 62,20" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/><circle cx="39" cy="58" r="3" fill="currentColor"/><circle cx="62" cy="20" r="3" fill="currentColor"/></svg>`,
-  watch:`<svg viewBox="0 0 100 76"><rect x="36" y="2" width="28" height="13" rx="4" fill="currentColor" opacity=".3"/><rect x="36" y="61" width="28" height="13" rx="4" fill="currentColor" opacity=".3"/><rect x="30" y="15" width="40" height="46" rx="11" fill="none" stroke="currentColor" stroke-width="2.5"/><polyline points="36,40 42,40 46,29 50,50 54,36 58,40 64,40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
-  stack:`<svg viewBox="0 0 100 76"><g fill="none" stroke="currentColor" stroke-width="2.5">${[0,1,2].map(i=>`<rect x="${18+i*3}" y="${14+i*16}" width="${64-i*6}" height="14" rx="4"/>`).join("")}</g><circle cx="76" cy="21" r="3.2" fill="currentColor"/></svg>`,
-  bowl:`<svg viewBox="0 0 100 76"><path d="M14,34 H86 C86,56 72,68 50,68 S14,56 14,34 Z" fill="none" stroke="currentColor" stroke-width="2.5"/><line x1="8" y1="34" x2="92" y2="34" stroke="currentColor" stroke-width="2.5"/><path d="M34,26 C36,18 44,18 42,10" fill="none" stroke="currentColor" stroke-width="2" opacity=".5"/><path d="M52,26 C54,18 62,18 60,10" fill="none" stroke="currentColor" stroke-width="2" opacity=".5"/><circle cx="70" cy="46" r="3" fill="currentColor"/></svg>`,
-  card:`<svg viewBox="0 0 100 62"><rect x="7" y="8" width="86" height="46" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"/><line x1="17" y1="24" x2="51" y2="24" stroke="currentColor" stroke-width="3"/><line x1="17" y1="34" x2="69" y2="34" stroke="currentColor" stroke-width="2" opacity=".42"/><line x1="17" y1="42" x2="59" y2="42" stroke="currentColor" stroke-width="2" opacity=".42"/></svg>`
-};
-
-/* things on the bench — clicking one jumps to its section */
-const BENCH = [
-  { cap:"01", nm:"The rails",  kind:"Day job",   art:"terminal", c:"blue",    w:132, h:136, go:"#rails" },
-  { cap:"02", nm:"Policy Co-Pilot", kind:"GenAI", art:"book",    c:"violet",  w:142, h:124, go:"#work" },
-  { cap:"03", nm:"Cairn",      kind:"iOS",       art:"phone",    c:"mint",    w:118, h:146, go:"#work" },
-  { cap:"04", nm:"JabTrack",   kind:"watchOS",   art:"watch",    c:"tomato",  w:122, h:142, go:"#work" },
-  { cap:"05", nm:"Reg E RAG",  kind:"Open source", art:"stack",  c:"mustard", w:128, h:116, go:"#work" },
-  { cap:"06", nm:"Leanest",    kind:"In progress", art:"bowl",   c:"mint",    w:126, h:128, go:"#work" },
-  { cap:"07", nm:"Say hello",  kind:"Contact",   art:"card",     c:"blue",    w:132, h:104, go:"#contact" }
-];
-
-const WORK = [
-  { c:"violet", badge:"Demoed to leadership", role:"GenAI · internal tool", title:"Policy Co-Pilot",
-    body:"An internal assistant that answers policy and compliance questions with citations to the source documents. Built as a LangGraph agent over the bank's document set, running on Vertex AI, with retrieval and evaluation designed so analysts can verify each answer. Demonstrated to bank leadership.",
-    tags:["LangGraph","Vertex AI","RAG","Evals","Python"],
-    facts:[["Stack","LangGraph, Vertex AI, Python"],["Audience","Bank leadership"],["Focus","Verifiable citations"]] },
-
-  { c:"mint", badge:"Shipped · TestFlight", role:"iOS · shipped solo", title:"Cairn",
-    body:"A private, location-based journal for iOS. Entries are tied to where they were written, the map fills in over time, and all data stays on the device. Designed and built independently, shipped to TestFlight, and iterated through v1.1 and v1.2, which added quick capture via deep link.",
-    tags:["Swift","SwiftUI","Core Location","TestFlight"],
-    facts:[["Scope","Design to release, solo"],["Initial build","40+ hours"],["Status","TestFlight, v1.2"]] },
-
-  { c:"tomato", badge:"On-device ML", role:"watchOS · ML pipeline", title:"JabTrack",
-    body:"A punch tracker for Apple Watch. I built the full pipeline: motion capture with Core Motion, a PyTorch model trained on that data, converted to Core ML and run on-device so a round is classified without a phone or network connection.",
-    tags:["watchOS","Core Motion","PyTorch","Core ML"],
-    facts:[["Pipeline","Capture, train, deploy on-device"],["Inference","Core ML, offline"],["Status","In progress"]] },
-
-  { c:"mustard", badge:"Open source", role:"Open source", title:"Reg E RAG template",
-    body:"An open-source retrieval template over US banking regulations, starting with Regulation E. Built on the actual regulatory text rather than a benchmark dataset, and structured so it can be reused for other regulations.",
-    tags:["RAG","Retrieval","Reg E","Python"],
-    facts:[["Corpus","US banking regulation"],["Form","Open-source template"],["Stack","Python, RAG"]] },
-
-  { c:"mint", badge:"In progress", role:"iOS · agent in the loop", title:"Leanest",
-    body:"A minimalist nutrition app for iOS. It shows calories and protein remaining for the day, suggests lean options at nearby restaurants, supports quick meal logging, and includes a Coach chat: an agent with context on the user's daily targets. Screens are designed and the build is underway.",
-    tags:["Swift","SwiftUI","Coach agent","Restaurant data","Design system"],
-    facts:[["Core feature","Daily calorie and protein remaining"],["Agent","Coach chat with user context"],["Status","In development"]] }
-];
-
-const PATH = [
-  { when:"Mar 2024 — present", title:"Huntington Bank — Programmer Analyst Senior", where:"Columbus, OH",
-    note:"Payments infrastructure. CHIPS module, ISO 20022 message handling, JMS-based systems and enterprise APIs. Production support. Built Policy Co-Pilot, a GenAI compliance assistant demonstrated to bank leadership." },
-  { when:"Apr 2025", title:"Google Cloud — Associate Cloud Engineer", where:"Certification",
-    note:"Deploying, monitoring and operating workloads on Google Cloud. Vertex AI used in production for Policy Co-Pilot." },
-  { when:"Before Huntington", title:"Fannie Mae — Software Engineering", where:"Financial systems",
-    note:"Software engineering on financial systems." },
-  { when:"Graduate", title:"Cal State East Bay — M.S. Computer Science", where:"Education",
-    note:"" }
-];
-
-const STACK = [
-  { c:"tomato", name:"Backend", tag:"Day job", groups:[
-      ["In production", ["Java","Spring","JMS","REST API design","Enterprise integration","Production on-call"]] ] },
-  { c:"violet", name:"Google Cloud", tag:"Certified · Apr 2025", groups:[
-      ["In production", ["Vertex AI"]],
-      ["Certified — Associate Cloud Engineer", ["Compute Engine","GKE","Cloud Run","IAM","VPC networking","Cloud SQL","Cloud Monitoring"]] ] },
-  { c:"mustard", name:"AI & agents", tag:"Shipped internally", groups:[
-      ["In production", ["LangGraph","Vertex AI","RAG","Retrieval evals","Python"]] ] },
-  { c:"blue", name:"Payments domain", tag:"2+ years", groups:[
-      ["In production", ["ISO 20022","CHIPS","ACH","Wire flows","JMS queues","Message validation"]] ] },
-  { c:"mint", name:"Mobile", tag:"Two apps shipped", groups:[
-      ["In production", ["Swift","SwiftUI","watchOS","Core Motion","Core ML","TestFlight"]],
-      ["Pipeline", ["PyTorch","Core ML conversion"]] ] },
-  { c:"tomato", name:"Practices", tag:"", groups:[
-      ["Day to day", ["Code review","Production support","Integration testing","API documentation","Agile delivery"]] ] }
-];
-
-const RAIL = [
-  ["Ingest","Payment message received on a JMS queue. I work on the consumers."],
-  ["Validate","ISO 20022 schema and business-rule checks. I write and maintain these."],
-  ["Enrich","BIC lookup, party resolution, calls to upstream services. I integrate these."],
-  ["CHIPS","Formatted and sent to the clearing network. My primary module."],
-  ["Settle","Acknowledgement returns and the ledger posts. I support this end to end."]
-];
-
-/* ═══════════════════════════════════════════════════════════════
-   RENDER
-   ═══════════════════════════════════════════════════════════════ */
-const $ = s => document.querySelector(s);
-const clamp = (v,a,b) => Math.min(b, Math.max(a, v));
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-$("#workList").innerHTML = WORK.map((w,i) => `
-  <article class="card reveal" style="--c:var(--${w.c})">
-    <div class="pad">
-      <div class="idx" aria-hidden="true">0${i+1}</div>
-      <span class="sticker stick ${w.c}">${w.badge}</span>
-      <div class="role" style="margin-top:16px">${w.role}</div>
-      <h3>${w.title}</h3>
-      <p>${w.body}</p>
-      <div class="tags">${w.tags.map(t=>`<span>${t}</span>`).join("")}</div>
-    </div>
-    <div class="side"><div class="facts">
-      ${w.facts.map(([k,v])=>`<div class="fact"><b>${k}</b><span>${v}</span></div>`).join("")}
-    </div></div>
-  </article>`).join("");
-
-$("#timeline").innerHTML = PATH.map(p => `
-  <div class="row">
-    <div class="when">${p.when}</div>
-    <div class="what"><b>${p.title}</b>${p.note ? `<p>${p.note}</p>` : ""}</div>
-    <div class="where">${p.where}</div>
-  </div>`).join("");
-
-$("#stackGrid").innerHTML = STACK.map(k => `
-  <div class="sk reveal" style="--c:var(--${k.c})">
-    <h3>${k.name}${k.tag ? `<small>${k.tag}</small>` : ""}</h3>
-    ${k.groups.map(([lbl, tags]) => `
-      <div class="grp"><div class="lbl">${lbl}</div>
-      <div class="tags">${tags.map(t=>`<span>${t}</span>`).join("")}</div></div>`).join("")}
-  </div>`).join("");
-
-/* ── ticker ────────────────────────────────────────────────── */
-const TICK = ["Java · Spring","REST APIs","JMS","GCP certified","Vertex AI","Cloud Run","GKE","ISO 20022","CHIPS","ACH",
-  "LangGraph","RAG + evals","Python","Swift · SwiftUI","watchOS","Core ML","PyTorch","Columbus, OH"];
-$("#tickerTrack").innerHTML = [...TICK, ...TICK].map(t => `<span>${t}</span>`).join("");
-
-/* ── the rail: three messages walking the hops ─────────────── */
-const railNodes = $("#railNodes"), railCap = $("#railCap");
-const pulses = [...document.querySelectorAll(".railPulse")];
-const XS = RAIL.map((_,i) => 40 + i * 140);
-railNodes.innerHTML = RAIL.map(([l],i) => `
-  <circle class="railNode" cx="${XS[i]}" cy="66" r="6" fill="var(--paper)" stroke="${l==='CHIPS'?'var(--blue)':'var(--ink-40)'}" stroke-width="2"/>
-  <text class="i-l${l==='CHIPS'?' on':''}" x="${XS[i]}" y="${i%2 ? 42 : 96}" text-anchor="middle">${l}</text>`).join("");
-
-const railNodeEls = [...document.querySelectorAll(".railNode")];
-const HOPS = XS.length - 1;
-let P = 0, railOn = false;
-new IntersectionObserver(es => es.forEach(e => railOn = e.isIntersecting), {threshold:.25}).observe($("#rails"));
-function railTick(){
-  if (railOn && !reduce){
-    P = (P + 0.0075) % HOPS;
-    pulses.forEach((c,k) => {
-      const q = (P + k * HOPS / pulses.length) % HOPS;
-      const hop = Math.floor(q), f = q - hop;
-      const x = XS[hop] + (XS[hop+1] - XS[hop]) * Math.min(f / .6, 1);
-      c.setAttribute("cx", x.toFixed(1));
-    });
-    const hop = Math.floor(P), f = P - hop, at = f < .6 ? hop : hop + 1;
-    if (railCap.dataset.at !== String(at)){
-      railCap.dataset.at = at;
-      railCap.textContent = `${RAIL[at][0]} — ${RAIL[at][1]}`;
-      railNodeEls.forEach((n,i) => n.setAttribute("r", i === at ? 9 : 6));
-    }
-  }
-  requestAnimationFrame(railTick);
-}
-railTick();
-
-/* ── reveal on scroll ──────────────────────────────────────── */
-const io = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
-}), {threshold:.12, rootMargin:"0px 0px -40px 0px"});
-requestAnimationFrame(() => document.querySelectorAll(".reveal").forEach(n => io.observe(n)));
-
-/* ── theme toggle ──────────────────────────────────────────── */
-const themeBtn = $("#theme");
-function setTheme(t){
-  document.documentElement.dataset.theme = t;
-  themeBtn.textContent = t === "dark" ? "Light" : "Dark";
-  try { localStorage.setItem("suj-theme", t); } catch(_){}
-}
-try {
-  const saved = localStorage.getItem("suj-theme");
-  setTheme(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
-} catch(_){ setTheme("light"); }
-themeBtn.addEventListener("click", () =>
-  setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
-
-/* ═══════════════════════════════════════════════════════════════
-   THE BENCH — drag them, throw them, click one to jump
-   ═══════════════════════════════════════════════════════════════ */
-const bench = $("#bench"), hint = $("#benchHint");
-const rnd = (a,b) => a + Math.random()*(b-a);
-
-const items = BENCH.map(t => {
-  const el = document.createElement("a");
-  el.className = "thing";
-  el.href = t.go;
-  el.setAttribute("aria-label", `${t.nm} — ${t.kind}`);
-  el.style.setProperty("--c", `var(--${t.c})`);
-  el.style.setProperty("--w", t.w + "px");
-  el.style.setProperty("--h", t.h + "px");
-  el.style.textDecoration = "none";
-  el.innerHTML = `
-    <div class="cap">${t.cap}</div>
-    <div class="art">${ART[t.art]}</div>
-    <div class="nm">${t.nm}</div>
-    <div class="kind">${t.kind}</div>`;
-  bench.appendChild(el);
-  return { t, el, x:0, y:0, vx:0, vy:0, rot:0, vrot:0, tox:null, toy:null, torot:0, held:false };
-});
-
-function scatter(drop){
-  const W = bench.clientWidth, H = bench.clientHeight;
-  const cols = W < 420 ? 2 : W < 640 ? 3 : 4, rows = Math.ceil(items.length / cols);
-  const cw = W / cols, ch = H / rows;
-  items.forEach((o,i) => {
-    const cx = (i % cols) * cw + cw/2, cy = Math.floor(i / cols) * ch + ch/2;
-    o.tox  = clamp(cx - o.t.w/2 + rnd(-cw*.14, cw*.14), 6, Math.max(6, W - o.t.w - 6));
-    o.toy  = clamp(cy - o.t.h/2 + rnd(-ch*.12, ch*.12), 6, Math.max(6, H - o.t.h - 6));
-    o.torot = rnd(-8, 8);
-    if (drop){ o.x = o.tox; o.y = o.toy - (reduce ? 0 : 26); o.rot = o.torot; }
-  });
-}
-
-const FRICTION = .93, BOUNCE = .4, EASE = .17;
-function tick(){
-  const W = bench.clientWidth, H = bench.clientHeight;
-  for (const o of items){
-    if (o.held){ /* pointer writes position */ }
-    else if (o.tox !== null){
-      o.x += (o.tox - o.x) * EASE; o.y += (o.toy - o.y) * EASE; o.rot += (o.torot - o.rot) * EASE;
-      if (Math.abs(o.tox - o.x) < .4 && Math.abs(o.toy - o.y) < .4){
-        o.x = o.tox; o.y = o.toy; o.rot = o.torot; o.tox = o.toy = null;
-      }
-    } else if (Math.abs(o.vx) > .06 || Math.abs(o.vy) > .06){
-      o.x += o.vx; o.y += o.vy; o.rot += o.vrot;
-      o.vx *= FRICTION; o.vy *= FRICTION; o.vrot *= .9;
-      if (o.x < 4){ o.x = 4; o.vx = -o.vx * BOUNCE; }
-      if (o.x > W - o.t.w - 4){ o.x = W - o.t.w - 4; o.vx = -o.vx * BOUNCE; }
-      if (o.y < 4){ o.y = 4; o.vy = -o.vy * BOUNCE; }
-      if (o.y > H - o.t.h - 4){ o.y = H - o.t.h - 4; o.vy = -o.vy * BOUNCE; }
-    }
-    const tilt = o.held ? clamp(o.vx * .5, -12, 12) : 0;
-    o.el.style.transform = `translate3d(${o.x.toFixed(1)}px,${o.y.toFixed(1)}px,0) rotate(${(o.rot+tilt).toFixed(2)}deg) scale(${o.held ? 1.04 : 1})`;
-  }
-  requestAnimationFrame(tick);
-}
-
-let z = 1;
-items.forEach(o => {
-  let ox=0, oy=0, sx=0, sy=0, t0=0, moved=0, id=null;
-  o.el.addEventListener("pointerdown", e => {
-    id = e.pointerId; o.el.setPointerCapture(id);
-    o.held = true; o.el.classList.add("held"); o.el.style.zIndex = ++z;
-    o.tox = o.toy = null; o.vx = o.vy = o.vrot = 0;
-    ox = e.clientX - o.x; oy = e.clientY - o.y;
-    sx = e.clientX; sy = e.clientY; t0 = performance.now(); moved = 0;
-    hint.classList.add("gone");
-  });
-  o.el.addEventListener("pointermove", e => {
-    if (!o.held || e.pointerId !== id) return;
-    e.preventDefault();
-    const nx = e.clientX - ox, ny = e.clientY - oy;
-    o.vx = nx - o.x; o.vy = ny - o.y; o.x = nx; o.y = ny;
-    moved = Math.max(moved, Math.hypot(e.clientX - sx, e.clientY - sy));
-  });
-  const release = e => {
-    if (!o.held) return;
-    o.held = false; o.el.classList.remove("held");
-    try { o.el.releasePointerCapture(id); } catch(_){}
-    id = null;
-    if (moved >= 6 || performance.now() - t0 >= 420){
-      o.vx = clamp(o.vx, -38, 38); o.vy = clamp(o.vy, -38, 38);
-      o.vrot = clamp(o.vx * .3, -6, 6);
-    }
-  };
-  o.el.addEventListener("pointerup", release);
-  o.el.addEventListener("pointercancel", release);
-  /* a drag must not count as a click-through to the anchor */
-  o.el.addEventListener("click", e => { if (moved >= 6) e.preventDefault(); });
-});
-
-scatter(true);
-addEventListener("resize", () => scatter(false));
-tick();
-</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="marks.js"></script>
+<script src="city.js"></script>
+<script src="site.js"></script>
 </body>
 </html>
