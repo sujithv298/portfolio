@@ -18,7 +18,7 @@ const film = {
   },
   after() { this.clip === 'pay' ? this.play('wire', 2.6) : this.play(this.clip, this.loop[this.clip] ?? 2.6); },
   play(clip, at = 0) {
-    const turn = ++this.turn, v = this.v[1 - this.now], src = `films/${clip}.mp4`; this.clip = clip; v.leaving = false;
+    const turn = ++this.turn, v = this.v[1 - this.now], src = `films/${clip}.mp4`; this.clip = clip; v.leaving = false; v.style.objectPosition = { case0: '88%', case2: '88%', case4: '88%', case1: '10%', case3: '10%', case5: '10%', roof: '72%', trade: '62%' }[clip] || '50%';
     return new Promise(done => {
       const go = () => { if (turn !== this.turn) return done(); v.play().catch(() => {}); this.v[this.now].classList.remove('on'); v.classList.add('on'); const old = this.v[this.now]; this.now = 1 - this.now; setTimeout(() => { if (old !== this.v[this.now]) old.pause(); }, 700); done(); };
       const seek = () => { if (Math.abs(v.currentTime - at) < 0.05) return v.readyState > 2 ? go() : v.addEventListener('canplay', go, { once: true }); v.addEventListener('seeked', go, { once: true }); v.currentTime = at; };
@@ -34,7 +34,7 @@ const film = {
 };
 
 /* ── the city ───────────────────────────────────────────── */
-let city = null, ratio = Math.min(devicePixelRatio || 1, touch ? 1.25 : 1.5), last = 0, slow = 0, count = 0, dirty = 3;
+let broken = false, city = null, ratio = Math.min(devicePixelRatio || 1, touch ? 1.25 : 1.5), last = 0, slow = 0, count = 0, dirty = 3;
 const canvas = $('#city');
 function start() {
   if (!window.THREE || !window.createCity) return film.start();
@@ -43,6 +43,7 @@ function start() {
     c.getExtension('WEBGL_lose_context')?.loseContext();
     city = createCity(THREE, { canvas, makeCanvas: (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h }), marks: MARKS, samples: 4, still, quality: touch ? 0.5 : 1 });
   } catch (e) { console.warn('The city could not be drawn, so the film plays instead.', e); city = null; return film.start(); }
+  city.renderer.debug.onShaderError = () => { broken = true; };
   size(); measure(); place(); city.state.onThunder = thunder;
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); canvas.classList.remove('on'); city = null; film.start(); });
   requestAnimationFrame(t => { last = t; frame(t); canvas.classList.add('on'); });
@@ -54,7 +55,7 @@ function frame(t) {
   if (document.hidden) { last = t; return; }
   const dt = Math.min((t - last) / 1000, 0.1); last = t;
   if (still) { if (dirty > 0) { dirty--; city.render(0.016); } return; }
-  city.render(dt);
+  try { city.render(dt); if (broken) throw new Error('a shader did not compile'); } catch (e) { console.warn('Switching to the film.', e); city = null; canvas.classList.remove('on'); film.start(); return; }
   slow += dt; if (++count === 45) {                                       // drop detail on slower machines
     if (slow / count > 0.026 && ratio > 0.6) { ratio = Math.max(0.6, ratio * 0.8); size(); }
     if (ratio <= 0.6 && slow / count > 0.055) { city = null; canvas.classList.remove('on'); film.start(); return; }   // no real graphics chip: play the film
