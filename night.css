@@ -6,6 +6,8 @@ body{margin:0;background:var(--night);color:var(--ink);font:400 17px/1.55 "Hanke
 #night{background:#0a1017 url(night.jpg) 50% 35%/cover}
 #city{display:block;width:100%;height:100%;opacity:0;transition:opacity 1.4s}
 #city.on{opacity:1}
+#night video{position:absolute;inset:-2.5%;width:105%;height:105%;object-fit:cover;opacity:0;transition:opacity .6s;transform:translate(calc(var(--px,0)*-1.6%),calc(var(--py,0)*-1.6%))}#night video.on{opacity:1;z-index:1}
+#torch{position:absolute;z-index:2;left:-19vmax;top:-19vmax;width:38vmax;height:38vmax;opacity:0;transition:opacity .5s;pointer-events:none;mix-blend-mode:color-dodge;background:radial-gradient(closest-side,rgba(255,232,186,.50),rgba(255,226,170,.30) 38%,transparent 72%)}
 #scrim{pointer-events:none;transition:background-color .6s}
 h1,h2{font-family:var(--big);font-weight:800;line-height:.9;margin:0;text-wrap:balance}
 h1{font-size:clamp(64px,min(11.5vw,19vh),176px);letter-spacing:-.012em;text-transform:uppercase;max-width:5.4em;line-height:.84}

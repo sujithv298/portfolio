@@ -488,7 +488,7 @@ function createCity(THREE, opts) {
       c = max(c - 0.006, 0.0); c *= 1.75; c = (c * (2.51 * c + 0.03)) / (c * (2.43 * c + 0.59) + 0.14);
       c = pow(max(c, 0.0), vec3(0.90));
       vec2 q = vU - 0.5; c *= 1.0 - dot(q, q) * 0.85;
-      c += (hash(vU * 900.0 + fract(time) * 31.0) - 0.5) * 0.028;
+      c += (hash(vU * 900.0 + fract(time) * 31.0) - 0.5) * ${(0.028 * (opts.grain ?? 1)).toFixed(4)};
       gl_FragColor = vec4(c * (1.0 - veil), 1.0); }`, { t: { value: null }, g1: { value: null }, g2: { value: null }, time: U.time, veil: { value: 0 }, texel: { value: new THREE.Vector2() } });
   function draw(mat, target) { quad.material = mat; renderer.setRenderTarget(target); renderer.render(quadScene, quadCam); }
 
@@ -608,6 +608,6 @@ function createCity(THREE, opts) {
   /* where a landmark sits on screen, from -1 to 1 */
   const project = i => { const L = LAND[i]; tmp.set(L.x, L.top, L.z).project(camera); return { x: tmp.x, y: tmp.y, seen: tmp.z < 1 }; };
   const pulse = z => { U.waveZ.value = z ?? GATES[4]; U.wave.value = 1; };
-  return { render, resize, state, pointer, release, pulse, stops, project, renderer, veil: finish.uniforms.veil, U };
+  return { render, resize, state, pointer, release, pulse, quiet: update, stops, project, renderer, veil: finish.uniforms.veil, U };
 }
 if (typeof module !== 'undefined') module.exports = { createCity };

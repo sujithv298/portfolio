@@ -3,18 +3,48 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const touch = matchMedia('(hover: none)').matches;
 
+/* ── the filmed city, for browsers that have 3D switched off ─ */
+const film = {
+  on: false, stop: '', clip: '', turn: 0, order: ['roof', 'trade', 'case0', 'case1', 'case2', 'case3', 'case4', 'case5', 'wire', 'record', 'contact'],
+  loop: { roof: 5, light: 4, pay1: 3, pay2: 3.9 },                         // where each clip starts again; the others start with a flight of 2.6 seconds
+  start() {
+    if (this.on || still) return; this.on = true;
+    const make = () => { const v = Object.assign(document.createElement('video'), { muted: true, playsInline: true, preload: 'auto' }); v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); return v; };
+    this.v = [make(), make()]; this.warm = make(); $('#night').append(...this.v); this.now = 1;
+    this.v.forEach(v => v.addEventListener('timeupdate', () => { if (v === this.v[this.now] && v.duration && v.currentTime > v.duration - 0.95 && !v.leaving) { v.leaving = true; this.after(); } }));
+    const torch = document.createElement('div'); torch.id = 'torch'; $('#night').append(torch);
+    addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; torch.style.opacity = 1; torch.style.transform = `translate(${e.clientX}px,${e.clientY}px)`; $('#night').style.setProperty('--px', (e.clientX / innerWidth - 0.5).toFixed(3)); $('#night').style.setProperty('--py', (e.clientY / innerHeight - 0.5).toFixed(3)); }, { passive: true });
+    document.documentElement.classList.add('film'); place();
+  },
+  after() { this.clip === 'pay' ? this.play('wire', 2.6) : this.play(this.clip, this.loop[this.clip] ?? 2.6); },
+  play(clip, at = 0) {
+    const turn = ++this.turn, v = this.v[1 - this.now], src = `films/${clip}.mp4`; this.clip = clip; v.leaving = false;
+    return new Promise(done => {
+      const go = () => { if (turn !== this.turn) return done(); v.play().catch(() => {}); this.v[this.now].classList.remove('on'); v.classList.add('on'); const old = this.v[this.now]; this.now = 1 - this.now; setTimeout(() => { if (old !== this.v[this.now]) old.pause(); }, 700); done(); };
+      const seek = () => { if (Math.abs(v.currentTime - at) < 0.05) return v.readyState > 2 ? go() : v.addEventListener('canplay', go, { once: true }); v.addEventListener('seeked', go, { once: true }); v.currentTime = at; };
+      if (v.getAttribute('src') === src && v.readyState > 0) seek(); else { v.src = src; v.addEventListener('loadedmetadata', seek, { once: true }); v.load(); }
+      setTimeout(done, 1500);
+    });
+  },
+  go(stop) {
+    if (!this.on || stop === this.stop) return; const from = this.order.indexOf(this.stop), to = this.order.indexOf(stop); this.stop = stop;
+    this.play(stop === 'contact' && lit ? 'light' : stop, to === 0 && from < 0 || to === from + 1 ? 0 : this.loop[stop] ?? 2.6);
+    const next = this.order[to + 1]; if (next) setTimeout(() => { if (this.stop === stop) this.warm.src = `films/${next}.mp4`; }, 1200);
+  }
+};
+
 /* ── the city ───────────────────────────────────────────── */
 let city = null, ratio = Math.min(devicePixelRatio || 1, touch ? 1.25 : 1.5), last = 0, slow = 0, count = 0, dirty = 3;
 const canvas = $('#city');
 function start() {
-  if (!window.THREE || !window.createCity) return;
+  if (!window.THREE || !window.createCity) return film.start();
   try {
-    const c = document.createElement('canvas').getContext('webgl2'); if (!c) return;
+    const c = document.createElement('canvas').getContext('webgl2'); if (!c) return film.start();
     c.getExtension('WEBGL_lose_context')?.loseContext();
     city = createCity(THREE, { canvas, makeCanvas: (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h }), marks: MARKS, samples: 4, still, quality: touch ? 0.5 : 1 });
-  } catch (e) { console.warn('The city could not be drawn, so the still picture stays.', e); city = null; return; }
+  } catch (e) { console.warn('The city could not be drawn, so the film plays instead.', e); city = null; return film.start(); }
   size(); measure(); place(); city.state.onThunder = thunder;
-  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); canvas.classList.remove('on'); city = null; });
+  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); canvas.classList.remove('on'); city = null; film.start(); });
   requestAnimationFrame(t => { last = t; frame(t); canvas.classList.add('on'); });
 }
 function size() { if (city) { city.resize(canvas.clientWidth || innerWidth, canvas.clientHeight || innerHeight, ratio); dirty = 3; } }
@@ -27,6 +57,7 @@ function frame(t) {
   city.render(dt);
   slow += dt; if (++count === 45) {                                       // drop detail on slower machines
     if (slow / count > 0.026 && ratio > 0.6) { ratio = Math.max(0.6, ratio * 0.8); size(); }
+    if (ratio <= 0.6 && slow / count > 0.055) { city = null; canvas.classList.remove('on'); film.start(); return; }   // no real graphics chip: play the film
     slow = count = 0;
   }
 }
@@ -47,12 +78,12 @@ function measure() {
 }
 function place() {
   const y = scrollY; $('.me').classList.toggle('on', y > innerHeight * 0.6);
-  if (!city || !spans.length) return;
-  const S = city.state; let i = spans.findIndex(s => y <= s.to);
-  if (i < 0) i = spans.length - 1;
-  const cur = spans[i], prev = spans[i - 1];
-  if (!prev || y >= cur.from) { S.a = S.b = cur.stop; S.t = 0; }
-  else { S.a = prev.stop; S.b = cur.stop; S.t = (y - prev.to) / Math.max(1, cur.from - prev.to); if (still) { S.a = S.b = S.t < 0.5 ? S.a : S.b; S.t = 0; } }
+  if (!spans.length) return;
+  let i = spans.findIndex(s => y <= s.to); if (i < 0) i = spans.length - 1;
+  const cur = spans[i], prev = spans[i - 1]; let a = cur.stop, b = cur.stop, t = 0;
+  if (prev && y < cur.from) { a = prev.stop; t = (y - prev.to) / Math.max(1, cur.from - prev.to); if (still) { a = b = t < 0.5 ? a : b; t = 0; } }
+  film.go(t && t < 0.35 ? a : b);
+  if (!city) return; const S = city.state; S.a = a; S.b = b; S.t = t;
   if (!lit) S.wake = 0.25 + 0.75 * Math.min(1, y / (document.documentElement.scrollHeight - innerHeight || 1)); dirty = 3;
 }
 addEventListener('scroll', place, { passive: true });
@@ -107,11 +138,12 @@ const el = (t, text, cls) => { const e = document.createElement(t); e.textConten
 const part = (h, p) => { const d = document.createElement('div'); d.append(el('h3', h), el('p', p)); return d; };
 function scene3(i, bad, show = 1) { if (!city) return; const S = city.state; S.pkt = i < 0 ? 0 : (i + 0.86) / 5.32; S.pktShow = show; S.alarm = bad ? 1 : 0; S.lit = S.lit.map((_, k) => k < i ? 1 : k === i ? (bad ? -1 : 1) : 0); dirty = 3; }
 /* glide the light from gate to gate */
-function glide(i, id) { if (!city || still) { scene3(i); return Promise.resolve(); } const S = city.state, a = S.pkt, b = (i + 0.86) / 5.32, t0 = performance.now(), ms = 720;
+function glide(i, id) { if (film.on) return wait(720); if (!city || still) { scene3(i); return Promise.resolve(); } const S = city.state, a = S.pkt, b = (i + 0.86) / 5.32, t0 = performance.now(), ms = 720;
   return new Promise(done => { (function step(t) { if (id !== run || !city) return done(); const k = Math.min(1, (t - t0) / ms); S.pkt = a + (b - a) * k * k * (3 - 2 * k); k < 1 ? requestAnimationFrame(step) : done(); })(t0); }); }
 async function travel(from) {
   const id = ++run; if (from === 0) { gates.forEach(g => { g.className = ''; g.lastElementChild.textContent = ''; }); scene3(-1); desk.replaceChildren(); }
   if (city) { city.state.pktShow = 1; city.state.alarm = 0; }
+  if (film.on) { let bad = from; while (bad < 5 && !CHECK[bad]()) bad++; await film.play(bad < 5 ? 'pay' + bad : 'pay', from * 0.89); if (id !== run) return; }
   for (let i = from; i < 5; i++) {
     await glide(i, id); if (id !== run) return;
     const bad = CHECK[i](); gates[i].className = bad ? 'stop' : 'ok'; gates[i].lastElementChild.textContent = bad ? 'Stopped here' : PASS[i]; scene3(i, !!bad);
@@ -125,7 +157,7 @@ async function travel(from) {
 function type(p) { if (still) return; const s = p.textContent, r = document.createElement('span'), rest = document.createElement('span'); rest.style.opacity = 0; r.setAttribute('aria-hidden', 'true'); rest.setAttribute('aria-hidden', 'true'); p.setAttribute('aria-label', s); p.replaceChildren(r, rest); let n = 0; (function step() { if (!p.isConnected) return; n = Math.min(s.length, n + 2); r.textContent = s.slice(0, n); rest.textContent = s.slice(n); if (n < s.length) setTimeout(step, 22); })(); }
 function stop(i, bad, id) {
   const acts = el('div', '', 'acts');
-  const back = () => { ++run; say(`${F.ref.value || 'The payment'} went back to the sender with that note. No money moved.`).className = 'said'; if (city) { city.state.pktShow = 0; city.state.alarm = 0; dirty = 3; } };
+  const back = () => { ++run; if (film.on) film.play('wire', 2.6); say(`${F.ref.value || 'The payment'} went back to the sender with that note. No money moved.`).className = 'said'; if (city) { city.state.pktShow = 0; city.state.alarm = 0; dirty = 3; } };
   if (bad.act) { const y = el('button', 'Approve repair', 'go'); y.type = 'button'; y.onclick = () => { bad.act(); desk.replaceChildren(); $('#send').focus({ preventScroll: true }); travel(i); }; acts.append(y); }
   const n = el('button', bad.act ? 'Send it back' : 'Send it back', bad.act ? 'go quiet' : 'go'); n.type = 'button'; n.onclick = back; acts.append(n);
   const note = part('Note to the sender', bad.note); say(part(`Stopped: ${bad.code}`, bad.why), part('Suggested', bad.plan), note, acts); type(note.lastElementChild);
@@ -139,7 +171,7 @@ let ac, gain;
 function thunder() { if (!ac || $('#sound').getAttribute('aria-pressed') !== 'true') return; const n = ac.sampleRate * 3.2 | 0, buf = ac.createBuffer(1, n, ac.sampleRate), d = buf.getChannelData(0); let low = 0; for (let i = 0; i < n; i++) { const t = i / n; low = low * 0.996 + (Math.random() * 2 - 1) * 0.004; d[i] = low * 9 * Math.min(1, t * 9) * Math.pow(1 - t, 2.2) * (0.7 + 0.3 * Math.sin(t * 26)); } const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = buf; g.gain.value = 0.5; s.connect(g).connect(ac.destination); s.start(ac.currentTime + 1.1); }
 /* ── signal, short version, copy, rain ──────────────────── */
 let lit = false;
-$('#light').onclick = e => { lit = !lit; e.currentTarget.setAttribute('aria-pressed', lit); e.currentTarget.textContent = lit ? 'Turn it off' : 'Light the signal'; if (city) { city.state.signalOn.contact = lit; if (lit) { city.state.wake = 1.6; setTimeout(() => city?.release(), still ? 0 : 700); city.pulse(-404); } } place(); };
+$('#light').onclick = e => { lit = !lit; e.currentTarget.setAttribute('aria-pressed', lit); e.currentTarget.textContent = lit ? 'Turn it off' : 'Light the signal'; if (film.on) film.play(lit ? 'light' : 'contact', lit ? 0 : 2.6); if (city) { city.state.signalOn.contact = lit; if (lit) { city.state.wake = 1.6; setTimeout(() => city?.release(), still ? 0 : 700); city.pulse(-404); } } place(); };
 $('#short').onclick = () => $('#brief').showModal();
 $('#brief').onclick = e => { if (e.target === e.currentTarget) e.currentTarget.close(); };
 $('#copy').onclick = async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText('saisujith298@gmail.com'); b.textContent = 'Copied'; } catch { b.textContent = 'Select the address to copy it'; } setTimeout(() => b.textContent = 'Copy email', 2200); };
